@@ -38,16 +38,24 @@ This project uses `uv` for Python package management.
 **1. Install `uv`**
 If you don't already have `uv` installed, you can install it via the official standalone installer:
 ```bash
-curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 *(Check the [official Astral documentation](https://github.com/astral-sh/uv) for other installation methods.)*
 
 **2. Install Dependencies**
-Once `uv` is installed, navigate to the project directory and set up your environment:
+Navigate to the project directory and run the sync command. This will automatically create the virtual environment (`.venv`) and install all required dependencies from the `pyproject.toml` and `uv.lock` files:
 ```bash
-uv venv
+uv sync
+```
+
+**3. Activate the Virtual Environment (Optional)**
+If you are running the project using `uv run main.py`, `uv` will automatically use the virtual environment. However, if you want to activate it manually:
+```bash
+# For bash or zsh:
 source .venv/bin/activate
-uv pip install -r requirements.txt
+
+# For fish:
+source .venv/bin/activate.fish
 ```
 
 ---
